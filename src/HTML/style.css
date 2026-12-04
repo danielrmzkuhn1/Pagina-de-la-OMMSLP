@@ -1,0 +1,27 @@
+:root {
+    --green: #577d00;
+    --white: #ffffff;
+    --radius: 14px;
+    --shadow: 0 12px 32px rgba(16, 43, 80, .08);
+}
+
+.container {
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.utility-bar {
+    background: var(--green);
+    color: rgba(255,255,255,.88);
+    font-size: .82rem;
+}
+.utility-inner {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.utility-links { 
+    display: flex; gap: 22px; 
+}
