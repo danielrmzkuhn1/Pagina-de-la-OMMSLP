@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Body
 from fastapi.middleware.cors import CORSMiddleware
-import correo 
+import correo, conexionDB 
 
 app = FastAPI()
 
@@ -15,24 +15,19 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-codigo = None 
-enviado = False 
-
 @app.post("/enviar-correo")
 async def enviarCorreo(datos: dict = Body(...)):
-    global codigo, enviado
-    codigo = correo.enviarCorreo(datos["correo"])
-    enviado = True
-    return "Correo enviado con exito"
+    try:
+        codigo = correo.enviarCorreo(datos["correo"])
+        conexionDB.insertarVerificacion(datos["correo"], codigo)
+        return "Correo enviado con exito"
+    except Exception as e:
+        print("Ocurrio un error:", e)
 
 @app.post("/verificar-codigo")
 async def verificarCorreo(datos: dict = Body(...)):
-    if enviado == False:
-        return "No se ha enviado ningun codigo"
-    
-    global codigo 
-    print(codigo, datos["codigo"])
-    if(int(datos["codigo"]) == codigo):
+    codigo = conexionDB.buscarMailVerificacion(datos["codigo"])
+    if(int(datos["codigo"]) == int(codigo)):
         return "codigo correcto"
     else:
         return "codigo incorrecto"

@@ -352,6 +352,22 @@ ADD COLUMN tipo ENUM(
     'PRIVADA'
 );
 
+CREATE TABLE verificaciones(
+	correo VARCHAR(255) NOT NULL,
+    clave INT NOT NULL,
+    expiracion DATETIME NOT NULL,
+    usado BOOLEAN DEFAULT FALSE,
+    PRIMARY KEY (correo)
+);
+
+SET GLOBAL event_scheduler = ON;
+
+CREATE EVENT borrar_verificaciones
+ON SCHEDULE EVERY 1 DAY
+DO
+    DELETE FROM verificaciones
+    WHERE expiracion < NOW() - INTERVAL 1 DAY;
+
 -- ============================================================
 -- NOTAS DE DISENO Y VALIDACIONES PENDIENTES
 -- ============================================================
