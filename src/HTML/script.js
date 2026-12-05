@@ -67,3 +67,50 @@ async function enviarRespuestas() {
     console.log(datos);
 
 }
+
+async function enviarCorreo(){
+    try {
+        const correo = document.getElementById('correoInput').value;
+
+        const respuesta = await fetch("http://127.0.0.1:8000/enviar-correo", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({correo: correo})
+        });
+
+        const codigo = await respuesta.json();
+
+        console.log(codigo);
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+
+async function enviarCodigo(){
+    let respuesta="";
+    try {
+        const codigo = document.getElementById('codigo').value;
+
+        const peticion = await fetch("http://127.0.0.1:8000/verificar-codigo", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({codigo: codigo})
+        });
+
+        respuesta = await peticion.json();
+    } catch (error) {
+        console.error("Error:", error);
+    }
+
+    if(respuesta == "codigo correcto"){
+        window.location.href = "inicio.html"
+    }
+    
+    console.log(respuesta);
+    
+}
