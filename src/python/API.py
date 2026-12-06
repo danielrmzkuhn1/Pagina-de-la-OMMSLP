@@ -18,16 +18,20 @@ app.add_middleware(
 @app.post("/enviar-correo")
 async def enviarCorreo(datos: dict = Body(...)):
     try:
-        codigo = correo.enviarCorreo(datos["correo"])
+        codigo = correo.generarCodigo()
         conexionDB.insertarVerificacion(datos["correo"], codigo)
-        return "Correo enviado con exito"
+        correo.enviarCorreo(datos["correo"], codigo)
+
     except Exception as e:
         print("Ocurrio un error:", e)
 
 @app.post("/verificar-codigo")
 async def verificarCorreo(datos: dict = Body(...)):
-    codigo = conexionDB.buscarMailVerificacion(datos["codigo"])
-    if(int(datos["codigo"]) == int(codigo)):
-        return "codigo correcto"
-    else:
-        return "codigo incorrecto"
+    try:
+        codigo = conexionDB.buscarMailVerificacion(datos["correo"])
+        if(int(datos["codigo"]) == int(codigo)):
+            return "codigo correcto"
+        else:
+            return "codigo incorrecto"
+    except Exception as e:
+        print("Ocurrio un error:", e)

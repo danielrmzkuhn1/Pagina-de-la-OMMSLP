@@ -1,3 +1,5 @@
+
+
 async function cargarPreguntas() {
     try {
         const respuesta = await fetch("preguntas.json");
@@ -99,7 +101,7 @@ async function enviarCodigo(){
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({codigo: codigo})
+            body: JSON.stringify({codigo: codigo, correo: document.getElementById('correoInput').value})
         });
 
         respuesta = await peticion.json();

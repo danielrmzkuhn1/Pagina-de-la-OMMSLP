@@ -2,6 +2,7 @@
     --green: #577d00;
     --white: #ffffff;
     --ink: #083c00;
+    --black: #000000;
     --radius: 14px;
     --shadow: 0 12px 32px rgba(16, 43, 80, .08);
 }
@@ -154,9 +155,20 @@ body {
 .pregunta {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 5px;
-    margin-bottom: 15px;
-    width: 150px;
+    width: 100%;
+}
+
+.login {
+    width: min(1160px, calc(100% - 40px));
+    margin: 50px auto;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
 }
 
 #resultado {

@@ -2,17 +2,14 @@ import smtplib
 import random
 from email.mime.text import MIMEText
 
-def enviarCorreo(destinatario):
-    print(destinatario)
+def enviarCorreo(destinatario, codigo):
     remitente = "olimpiadamatematicasslp@gmail.com"
-
-    codigo = random.randint(0, 999999)
     s = str(codigo).zfill(6)
     strCodigo = s[:3] + " " + s[3:]
 
     contenido = "Hola este es un correo de prueba\n"
     contenido += "Ingrese el siguiente codigo sin espacios\n"
-    contenido += strCodigo 
+    contenido += strCodigo
 
     mensaje = MIMEText(contenido)
     mensaje["Subject"] = "Prueba de Python"
@@ -26,4 +23,8 @@ def enviarCorreo(destinatario):
         servidor.login(remitente, password)
         servidor.send_message(mensaje)
 
+    return codigo
+
+def generarCodigo():
+    codigo = random.randint(0, 999999)
     return codigo
