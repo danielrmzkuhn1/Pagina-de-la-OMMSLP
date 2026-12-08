@@ -16,19 +16,18 @@ USE omm_slp;
 -- ============================================================
 
 CREATE TABLE escuela (
-    id_escuela INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    cct VARCHAR(20) NULL,
+    cct VARCHAR(10) NOT NULL,
     nombre VARCHAR(200) NOT NULL,
     municipio VARCHAR(120) NOT NULL,
-    zona VARCHAR(120) NOT NULL,
-    PRIMARY KEY (id_escuela),
-    UNIQUE KEY uq_escuela_cct (cct),
-    CONSTRAINT ck_escuela_cct_no_vacio
-        CHECK (cct IS NULL OR TRIM(cct) <> ''),
-    CONSTRAINT ck_escuela_nombre_no_vacio
-        CHECK (TRIM(nombre) <> '')
-) ENGINE=InnoDB;
+    localidad VARCHAR(120) NOT NULL,
+    sostenimiento VARCHAR(10) NOT NULL,
+    nivel VARCHAR(20) NOT NULL,
+    zona VARCHAR(120) NULL,
 
+    PRIMARY KEY (cct),
+    UNIQUE KEY uq_escuela_cct (cct)
+);
+    
 CREATE TABLE edicion (
     id_edicion INT UNSIGNED NOT NULL AUTO_INCREMENT,
     anio SMALLINT UNSIGNED NOT NULL,
@@ -352,21 +351,26 @@ ADD COLUMN tipo ENUM(
     'PRIVADA'
 );
 
+USE omm_slp;
+
 CREATE TABLE verificaciones(
 	correo VARCHAR(255) NOT NULL,
-    clave INT NOT NULL,
+    codigo INT NOT NULL,
     expiracion DATETIME NOT NULL,
     usado BOOLEAN DEFAULT FALSE,
     PRIMARY KEY (correo)
 );
 
+
 SET GLOBAL event_scheduler = ON;
 
 CREATE EVENT borrar_verificaciones
-ON SCHEDULE EVERY 1 DAY
+ON SCHEDULE EVERY 1 MINUTE
 DO
     DELETE FROM verificaciones
-    WHERE expiracion < NOW() - INTERVAL 1 DAY;
+    WHERE expiracion < NOW();
+    
+
 
 -- ============================================================
 -- NOTAS DE DISENO Y VALIDACIONES PENDIENTES
