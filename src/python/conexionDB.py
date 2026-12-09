@@ -40,6 +40,12 @@ def insertarVerificacion(correo, codigo):
         print("Ocurrio un error:", e)
         raise Exception(f"No se pudo insertar a la DB: {e}")
 
+def buscarEscuelaCCT(CCT):
+    consulta = "SELECT * FROM escuela WHERE cct = %s"
+    resultado = hacerConsulta(consulta, (CCT,))
+    
+    return resultado[0]
+
 
 # if insertarVerificacion("hola@gmail.com", 123456):
 #     print("Se inserto el registro")

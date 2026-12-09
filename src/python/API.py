@@ -35,3 +35,11 @@ async def verificarCorreo(datos: dict = Body(...)):
             return "codigo incorrecto"
     except Exception as e:
         print("Ocurrio un error:", e)
+
+@app.post("/encontrar-escuela")
+async def verificarCorreo(datos: dict = Body(...)):
+    try:
+        escuela = conexionDB.buscarEscuelaCCT(datos["cct"])
+        return escuela
+    except Exception as e:
+        print("Ocurrio un error:", e)
