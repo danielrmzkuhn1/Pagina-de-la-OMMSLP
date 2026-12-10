@@ -130,13 +130,14 @@ async function encontrarEscuela(){
         });
 
         respuesta = await peticion.json();
+        //console.log(respuesta)
 
-        const contenedor = document.createElement("div");
-        contenedor.className = "pregunta";
-        const label = document.createElement("label");
-        label.textContent = respuesta;
-        contenedor.appendChild(label);
-        document.body.appendChild(contenedor);
+        document.getElementById("nombre").textContent = respuesta["nombre"];
+        document.getElementById("municipio").textContent = respuesta["municipio"];
+        document.getElementById("nivel").textContent = respuesta["nivel"];
+
+        // // Mostrar el contenedor
+        document.getElementById("resultado").hidden = false;
     } catch (error) {
         console.error("Error:", error);
     }
