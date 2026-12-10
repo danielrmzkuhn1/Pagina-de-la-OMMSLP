@@ -2,20 +2,19 @@ import mysql.connector
 import os 
 from datetime import datetime, timedelta
 
+conexion = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password= os.environ["DB_PASSWORD"],
+    database="omm_slp"
+)
+
+cursor = conexion.cursor()
+
 def hacerConsulta(consulta, parametros = None):
-    conexion = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password= os.environ["DB_PASSWORD"],
-        database="omm_slp"
-    )
-
-    cursor = conexion.cursor()
-
     cursor.execute(consulta, parametros)
     resultado = cursor.fetchall()
     conexion.commit()
-    conexion.close()
     return resultado
 
 def buscarMailVerificacion(correo):
@@ -39,6 +38,16 @@ def insertarVerificacion(correo, codigo):
     except Exception as e:
         print("Ocurrio un error:", e)
         raise Exception(f"No se pudo insertar a la DB: {e}")
+
+def buscarEscuelaCCT(CCT):
+    consulta = "SELECT * FROM escuela WHERE cct = %s"
+    resultado = hacerConsulta(consulta, (CCT,))
+
+    columnas = [columna[0] for columna in cursor.description]
+
+    respuesta = dict(zip(columnas, resultado[0]))
+    
+    return respuesta
 
 
 # if insertarVerificacion("hola@gmail.com", 123456):

@@ -116,3 +116,30 @@ async function enviarCodigo(){
     console.log(respuesta);
     
 }
+
+async function encontrarEscuela(){
+    try {
+        const cct = document.getElementById('cct').value;
+
+        const peticion = await fetch("http://127.0.0.1:8000/encontrar-escuela", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({cct: cct})
+        });
+
+        respuesta = await peticion.json();
+        //console.log(respuesta)
+
+        document.getElementById("nombre").textContent = respuesta["nombre"];
+        document.getElementById("municipio").textContent = respuesta["municipio"];
+        document.getElementById("nivel").textContent = respuesta["nivel"];
+
+        // // Mostrar el contenedor
+        document.getElementById("resultado").hidden = false;
+    } catch (error) {
+        console.error("Error:", error);
+    }
+
+}
