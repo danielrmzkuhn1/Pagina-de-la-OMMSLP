@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Body
 from fastapi.middleware.cors import CORSMiddleware
 import correo, conexionDB 
+from typing import List, Optional
 
 app = FastAPI()
 
@@ -14,6 +15,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
+
+@app.post("/guardar-respuestas")
+async def guardar_respuestas(respuestas: List[Optional[int]]):
+
+    print(respuestas)
+
+    return {"mensaje": "Respuestas recibidas"}
 
 @app.post("/enviar-correo")
 async def enviarCorreo(datos: dict = Body(...)):

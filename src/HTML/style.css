@@ -171,6 +171,16 @@ body {
 
 }
 
+.envio {
+    width: min(1160px, calc(100% - 40px));
+    margin: 50px auto;
+    padding: 30px;
+
+    background-color: blue
+
+}
+
+
 #resultado:not([hidden]) {
     display: flex;
     flex-direction: column;
