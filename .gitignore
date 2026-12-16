@@ -1,3 +1,5 @@
 contrasenaMail.txt
 /scripts/insercionEscuelas/Datos
 /src/python/.claveHash.txt
+__pycache__/
+*.pyc
