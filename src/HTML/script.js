@@ -70,51 +70,59 @@ async function enviarRespuestas() {
 
 }
 
-async function enviarCorreo(){
-    try {
-        const correo = document.getElementById('correoInput').value;
+async function enviarCorreo() {
+    const mensaje = document.getElementById("mensaje");
+    mensaje.textContent = "Enviando código...";
 
+    try {
         const respuesta = await fetch("http://127.0.0.1:8000/enviar-correo", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({correo: correo})
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ correo: document.getElementById("correoInput").value })
         });
+        if (!respuesta.ok) throw new Error(respuesta.status);
 
-        const codigo = await respuesta.json();
-
-        console.log(codigo);
-
+        document.getElementById("pasoCodigo").hidden = false;
+        mensaje.textContent = "Revisa tu correo.";
     } catch (error) {
-        console.error("Error:", error);
+        console.error(error);
+        mensaje.textContent = "Ya se ha enviado un codigo a este correo";
     }
 }
 
-async function enviarCodigo(){
-    let respuesta="";
-    try {
-        const codigo = document.getElementById('codigo').value;
+async function enviarCodigo() {
+    const mensaje = document.getElementById("mensaje");
+    const correo = document.getElementById("correoInput").value;
+    const telefono = document.getElementById("telefono").value.trim();
+    const codigo = document.getElementById("codigo").value.trim();
 
-        const peticion = await fetch("http://127.0.0.1:8000/verificar-codigo", {
+    try {
+        const respuesta = await fetch("http://127.0.0.1:8000/verificar-codigo", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({codigo: codigo, correo: document.getElementById('correoInput').value})
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ codigo: codigo, correo: correo })
         });
 
-        respuesta = await peticion.json();
-    } catch (error) {
-        console.error("Error:", error);
-    }
+        if (await respuesta.json() === "codigo correcto") {
+            mensaje.textContent = "Código correcto.";
 
-    if(respuesta == "codigo correcto"){
-        window.location.href = "inicio.html"
+            const respuesta = await fetch("http://127.0.0.1:8000/guardar-datos-cuenta", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ codigo: codigo, correo: correo })
+            });
+
+            console.log("Correo:", correo);
+            console.log("Teléfono:", telefono);
+            console.log("Escuela:", JSON.parse(sessionStorage.getItem("escuela")));
+            window.location.href = "inicioSesion.html";
+        } else {
+            mensaje.textContent = "Código incorrecto.";
+        }
+    } catch (error) {
+        console.error(error);
+        mensaje.textContent = "No se pudo verificar el código.";
     }
-    
-    console.log(respuesta);
-    
 }
 
 async function encontrarEscuela(){
@@ -142,4 +150,36 @@ async function encontrarEscuela(){
         console.error("Error:", error);
     }
 
+}
+
+function siguiente() {
+    const escuela = {
+        cct: document.getElementById("cct").value,
+        nombre: document.getElementById("nombre").textContent,
+        municipio: document.getElementById("municipio").textContent,
+        nivel: document.getElementById("nivel").textContent
+    };
+
+    sessionStorage.setItem("escuela", JSON.stringify(escuela));
+    window.location.href = "contacto.html";
+}
+
+function validarDatos() {
+    const correo = document.getElementById("correoInput");
+    const telefono = document.getElementById("telefono").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmacion = document.getElementById("confirmacion").value;
+    const mensaje = document.getElementById("mensaje");
+
+    if (!correo.value || !correo.checkValidity()) {
+        mensaje.textContent = "Escribe un correo válido.";
+    } else if (!/^\d{10}$/.test(telefono)) {
+        mensaje.textContent = "El teléfono debe tener 10 dígitos.";
+    } else if (password.length < 8) {
+        mensaje.textContent = "La contraseña debe tener al menos 8 caracteres.";
+    } else if (password !== confirmacion) {
+        mensaje.textContent = "Las contraseñas no coinciden.";
+    } else {
+        enviarCorreo();
+    }
 }

@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Body
+from fastapi import FastAPI, Body, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import correo, conexionDB, generadorCodigo
 from typing import List, Optional
@@ -32,9 +32,10 @@ async def enviarCorreo(datos: dict = Body(...)):
 
     except Exception as e:
         print("Ocurrio un error:", e)
+        raise HTTPException(status_code=500, detail="Ya se ha enviado un codigo a este correo")
 
 @app.post("/verificar-codigo")
-async def verificarCorreo(datos: dict = Body(...)):
+async def verificarCodigo(datos: dict = Body(...)):
     try:
         codigo = conexionDB.buscarMailVerificacion(datos["correo"])
         if(generadorCodigo.hash(datos["codigo"]) == codigo):
@@ -45,7 +46,15 @@ async def verificarCorreo(datos: dict = Body(...)):
         print("Ocurrio un error:", e)
 
 @app.post("/encontrar-escuela")
-async def verificarCorreo(datos: dict = Body(...)):
+async def encontrarEscuela(datos: dict = Body(...)):
+    try:
+        escuela = conexionDB.buscarEscuelaCCT(datos["cct"])
+        return escuela
+    except Exception as e:
+        print("Ocurrio un error:", e)
+
+@app.post("/guardar-datos-escuela")
+async def guardarDatosEscuela(datos: dict = Body(...)):
     try:
         escuela = conexionDB.buscarEscuelaCCT(datos["cct"])
         return escuela

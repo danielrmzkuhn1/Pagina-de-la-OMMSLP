@@ -2,19 +2,22 @@ import mysql.connector
 import os 
 from datetime import datetime, timedelta
 
-conexion = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password= os.environ["DB_PASSWORD"],
-    database="omm_slp"
-)
-
-cursor = conexion.cursor()
+cursor = None
 
 def hacerConsulta(consulta, parametros = None):
+    global cursor
+    conexion = mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password= os.environ["DB_PASSWORD"],
+        database="omm_slp"
+    )
+
+    cursor = conexion.cursor()
     cursor.execute(consulta, parametros)
     resultado = cursor.fetchall()
     conexion.commit()
+    conexion.close()
     return resultado
 
 def buscarMailVerificacion(correo):
@@ -53,3 +56,5 @@ def buscarEscuelaCCT(CCT):
 # if insertarVerificacion("hola@gmail.com", 123456):
 #     print("Se inserto el registro")
 # print(buscarMailVerificacion("hola@gmail.com"))
+
+# print(buscarEscuelaCCT("24ECB0003Y"))
