@@ -1,5 +1,5 @@
 import smtplib
-import random
+
 from email.mime.text import MIMEText
 
 def enviarCorreo(destinatario, codigo):
@@ -23,8 +23,4 @@ def enviarCorreo(destinatario, codigo):
         servidor.login(remitente, password)
         servidor.send_message(mensaje)
 
-    return codigo
-
-def generarCodigo():
-    codigo = random.randint(0, 999999)
     return codigo

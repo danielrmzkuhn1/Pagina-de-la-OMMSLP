@@ -9,12 +9,24 @@
 </head>
 <body>
 
+    <div class = "login">
     <script src="script.js"></script>
+
+    <div class="pregunta">
+        <label> Escribe tu nombre: </label>
+        <input type="text" id="Nombre">
+    </div>
+
+    <div class="pregunta">
+        <label> Escribe el codigo de tu escuela: </label>
+        <input type="text" id="Codigo">
+    </div>
 
     <script>cargarPreguntas()</script>
 
     <div id="resultado"></div>
 
-    <button onclick="enviarRespuestas()">Enviar</button>
+    <button onclick="enviarRespuestas()" class = "envio">Enviar</button>
+    </div>
 </body>
 </html>

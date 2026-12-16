@@ -355,7 +355,7 @@ USE omm_slp;
 
 CREATE TABLE verificaciones(
 	correo VARCHAR(255) NOT NULL,
-    codigo INT NOT NULL,
+    codigo VARCHAR(64),
     expiracion DATETIME NOT NULL,
     usado BOOLEAN DEFAULT FALSE,
     PRIMARY KEY (correo)

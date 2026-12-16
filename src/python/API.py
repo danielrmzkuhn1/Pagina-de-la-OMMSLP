@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Body
 from fastapi.middleware.cors import CORSMiddleware
-import correo, conexionDB 
+import correo, conexionDB, generadorCodigo
+from typing import List, Optional
 
 app = FastAPI()
 
@@ -15,11 +16,18 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+@app.post("/guardar-respuestas")
+async def guardar_respuestas(respuestas: List[Optional[int]]):
+
+    print(respuestas)
+
+    return {"mensaje": "Respuestas recibidas"}
+
 @app.post("/enviar-correo")
 async def enviarCorreo(datos: dict = Body(...)):
     try:
-        codigo = correo.generarCodigo()
-        conexionDB.insertarVerificacion(datos["correo"], codigo)
+        codigo = generadorCodigo.generarCodigo()
+        conexionDB.insertarVerificacion(datos["correo"], generadorCodigo.hash(codigo))
         correo.enviarCorreo(datos["correo"], codigo)
 
     except Exception as e:
@@ -29,7 +37,7 @@ async def enviarCorreo(datos: dict = Body(...)):
 async def verificarCorreo(datos: dict = Body(...)):
     try:
         codigo = conexionDB.buscarMailVerificacion(datos["correo"])
-        if(int(datos["codigo"]) == int(codigo)):
+        if(generadorCodigo.hash(datos["codigo"]) == codigo):
             return "codigo correcto"
         else:
             return "codigo incorrecto"
