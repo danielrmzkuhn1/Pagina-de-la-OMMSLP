@@ -1,5 +1,6 @@
 import mysql.connector
-import os 
+import os
+import hash
 from datetime import datetime, timedelta
 
 cursor = None
@@ -52,6 +53,17 @@ def buscarEscuelaCCT(CCT):
     
     return respuesta
 
+def agregarCuentaEscuela(datos):
+    try:
+        consulta = """
+                INSERT INTO usuario (nombre, correo, telefono, password_hash, tipo, cct)
+                VALUES (%s, %s, %s, %s, "Escuela", %s)
+                """
+        parametros = (datos["cct"], datos["correo"], datos["telefono"], hash.hash(datos["contrasena"]), datos["cct"])
+        hacerConsulta(consulta, parametros)
+    except Exception as e:
+        print("Ocurrio un error:", e)
+        raise Exception(f"No se pudo insertar a la DB: {e}")
 
 # if insertarVerificacion("hola@gmail.com", 123456):
 #     print("Se inserto el registro")

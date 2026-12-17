@@ -57,9 +57,12 @@ CREATE TABLE usuario (
     id_usuario INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(160) NOT NULL,
     correo VARCHAR(254) NOT NULL,
+    telefono VARCHAR(10) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     estado VARCHAR(20) NOT NULL DEFAULT 'activo',
     fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    tipo VARCHAR(20) NOT NULL,
+    cct VARCHAR(10),
     PRIMARY KEY (id_usuario),
     -- La collation por defecto de la base de datos no distingue mayusculas;
     -- por ello este UNIQUE evita correos duplicados por capitalizacion.
@@ -370,7 +373,9 @@ DO
     DELETE FROM verificaciones
     WHERE expiracion < NOW();
     
-
+USE omm_slp;
+SHOW EVENTS LIKE 'borrar_verificaciones'
+    
 
 -- ============================================================
 -- NOTAS DE DISENO Y VALIDACIONES PENDIENTES

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Body, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-import correo, conexionDB, generadorCodigo
+import correo, conexionDB, generadorCodigo, hash
 from typing import List, Optional
 
 app = FastAPI()
@@ -27,7 +27,7 @@ async def guardar_respuestas(respuestas: List[Optional[int]]):
 async def enviarCorreo(datos: dict = Body(...)):
     try:
         codigo = generadorCodigo.generarCodigo()
-        conexionDB.insertarVerificacion(datos["correo"], generadorCodigo.hash(codigo))
+        conexionDB.insertarVerificacion(datos["correo"], hash.hash(codigo))
         correo.enviarCorreo(datos["correo"], codigo)
 
     except Exception as e:
@@ -38,7 +38,7 @@ async def enviarCorreo(datos: dict = Body(...)):
 async def verificarCodigo(datos: dict = Body(...)):
     try:
         codigo = conexionDB.buscarMailVerificacion(datos["correo"])
-        if(generadorCodigo.hash(datos["codigo"]) == codigo):
+        if(hash.hash(datos["codigo"]) == codigo):
             return "codigo correcto"
         else:
             return "codigo incorrecto"
@@ -53,10 +53,9 @@ async def encontrarEscuela(datos: dict = Body(...)):
     except Exception as e:
         print("Ocurrio un error:", e)
 
-@app.post("/guardar-datos-escuela")
+@app.post("/guardar-cuenta")
 async def guardarDatosEscuela(datos: dict = Body(...)):
     try:
-        escuela = conexionDB.buscarEscuelaCCT(datos["cct"])
-        return escuela
+        conexionDB.agregarCuentaEscuela(datos)
     except Exception as e:
         print("Ocurrio un error:", e)

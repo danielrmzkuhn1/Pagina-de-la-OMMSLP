@@ -95,6 +95,9 @@ async function enviarCodigo() {
     const correo = document.getElementById("correoInput").value;
     const telefono = document.getElementById("telefono").value.trim();
     const codigo = document.getElementById("codigo").value.trim();
+    const password = document.getElementById("password").value;
+    const cct = JSON.parse(sessionStorage.getItem("escuela")).cct;
+    console.log(cct);
 
     try {
         const respuesta = await fetch("http://127.0.0.1:8000/verificar-codigo", {
@@ -106,15 +109,17 @@ async function enviarCodigo() {
         if (await respuesta.json() === "codigo correcto") {
             mensaje.textContent = "Código correcto.";
 
-            const respuesta = await fetch("http://127.0.0.1:8000/guardar-datos-cuenta", {
+            const respuesta = await fetch("http://127.0.0.1:8000/guardar-cuenta", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ codigo: codigo, correo: correo })
+                body: JSON.stringify({correo: correo, telefono: telefono, contrasena: password, cct: cct})
             });
 
-            console.log("Correo:", correo);
-            console.log("Teléfono:", telefono);
-            console.log("Escuela:", JSON.parse(sessionStorage.getItem("escuela")));
+            if (!respuesta.ok) throw new Error(respuesta.status);
+
+            // console.log("Correo:", correo);
+            // console.log("Teléfono:", telefono);
+            // console.log("Escuela:", JSON.parse(sessionStorage.getItem("escuela")));
             window.location.href = "inicioSesion.html";
         } else {
             mensaje.textContent = "Código incorrecto.";
