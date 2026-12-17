@@ -1,9 +1,11 @@
 from fastapi import FastAPI, Body, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import correo, conexionDB, generadorCodigo, hash
+import sesion, panel
 from typing import List, Optional
 
 app = FastAPI()
+app.include_router(panel.router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -63,6 +65,10 @@ async def guardarDatosEscuela(datos: dict = Body(...)):
 @app.post("/iniciar-sesion")
 async def iniciarSesion(datos: dict = Body(...)):
     try:
-        return conexionDB.intentarIniciarSesion(datos["correo"], datos["contrasena"])
+        resultado = conexionDB.intentarIniciarSesion(datos["correo"], datos["contrasena"])
+        token = None
+        if resultado == "Contraseña correcta":
+            token = sesion.crearToken(datos["correo"])
+        return {"resultado": resultado, "token": token}
     except Exception as e:
         print("Ocurrio un error:", e)
