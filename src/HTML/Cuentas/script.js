@@ -1,74 +1,4 @@
-
-
-async function cargarPreguntas() {
-    try {
-        const respuesta = await fetch("preguntas.json");
-
-        if (!respuesta.ok) {
-            throw new Error("No se pudo encontrar preguntas.json");
-        }
-
-        const datos = await respuesta.json();
-
-        const resultado = document.getElementById("resultado");
-        resultado.innerHTML = "";
-
-        datos.preguntas.forEach((pregunta, i) => {
-            const contenedor = document.createElement("div");
-            contenedor.className = "pregunta";
-
-            const label = document.createElement("label");
-            label.textContent = pregunta;
-
-            const input = document.createElement("input");
-            input.type = "text";
-            input.inputMode = "numeric";
-            input.maxLength = 3;
-            input.pattern = "[0-9]{1,3}";
-
-            input.addEventListener("input", function () {
-                this.value = this.value.replace(/[^0-9]/g, '').slice(0, 3);
-            });
-
-            contenedor.appendChild(label);
-            contenedor.appendChild(input);
-
-            resultado.appendChild(contenedor);
-        });
-
-    } catch (error) {
-        console.error(error);
-        document.getElementById("resultado").textContent = error.message;
-    }
-
-}
-
-async function enviarRespuestas() {
-
-    const respuestas = [];
-    const i = 1;
-
-    document.querySelectorAll(".pregunta").forEach(contenedor => {
-
-        const respuesta = contenedor.querySelector("input").value;
-
-        respuestas.push(respuesta === "" ? null : Number(respuesta));
-
-    });
-    
-    const respuesta = await fetch("http://127.0.0.1:8000/guardar-respuestas", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(respuestas)
-    });
-
-    const datos = await respuesta.json();
-
-    console.log(datos);
-
-}
+////////// ENVIA UN CORREO CON UN CODIGO DE VERIFICACION //////////////////////////////////
 
 async function enviarCorreo() {
     const mensaje = document.getElementById("mensaje");
@@ -89,6 +19,8 @@ async function enviarCorreo() {
         mensaje.textContent = "Ya se ha enviado un codigo a este correo";
     }
 }
+
+////////// ENVIA EL CODIGO INGRESADO A PYTHON //////////////////////////////////
 
 async function enviarCodigo() {
     const mensaje = document.getElementById("mensaje");
@@ -117,9 +49,6 @@ async function enviarCodigo() {
 
             if (!respuesta.ok) throw new Error(respuesta.status);
 
-            // console.log("Correo:", correo);
-            // console.log("Teléfono:", telefono);
-            // console.log("Escuela:", JSON.parse(sessionStorage.getItem("escuela")));
             window.location.href = "inicioSesion.html";
         } else {
             mensaje.textContent = "Código incorrecto.";
@@ -129,6 +58,8 @@ async function enviarCodigo() {
         mensaje.textContent = "No se pudo verificar el código.";
     }
 }
+
+////////// BUSCA LOS DATOS DE UNA ESCUELA EN UNA BD //////////////////////////////////
 
 async function encontrarEscuela(){
     try {
@@ -154,8 +85,9 @@ async function encontrarEscuela(){
     } catch (error) {
         console.error("Error:", error);
     }
-
 }
+
+////////// GUARDA LOS DATOS DE LA ESCUELA PARA PASARLOS A LA SIGUIENTE PAGINA //////////////////////////////////
 
 function siguiente() {
     const escuela = {
@@ -168,6 +100,8 @@ function siguiente() {
     sessionStorage.setItem("escuela", JSON.stringify(escuela));
     window.location.href = "contacto.html";
 }
+
+////////// VALIDA QUE LOS DATOS INGRESADOS PARA CREAR CUENTA SEAN VALIDOS //////////////////////////////////
 
 function validarDatos() {
     const correo = document.getElementById("correoInput");
@@ -188,6 +122,8 @@ function validarDatos() {
         enviarCorreo();
     }
 }
+
+////////// INTENTA INICIAR SESION CON EL CORREO DADO //////////////////////////////////
 
 async function iniciarSesion(){
     const correo = document.getElementById("correoInput").value;

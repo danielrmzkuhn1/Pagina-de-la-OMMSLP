@@ -2,8 +2,9 @@
 
 ## 1. Registro de escuelas
 
+- Las escuelas podran crear una cuenta en la pagina por medio del cct de la escuela ✅
 - Las escuelas podrán solicitar su participación mediante la página web.
-- Cada escuela tendrá una cuenta para administrar sus participantes.
+- Las escuelas podran agendar horarios para aplicar el examen en linea, a los cuales se les dara una clave de acceso para poder presentarlo
 - Las escuelas podrán registrar varios alumnos desde su panel.
 - No se utilizarán archivos de Excel para recibir registros de participantes.
 - El sistema validará los datos y ayudará a detectar registros duplicados.
@@ -11,7 +12,6 @@
 ## 2. Registro de participantes
 
 - Las escuelas capturarán directamente en la página la información de sus alumnos.
-- Existirá también un mecanismo de registro individual para alumnos cuyas escuelas no participen.
 - Los participantes se clasificarán por grado escolar, desde 4.º de primaria hasta 6.º semestre de preparatoria.
 
 ## 3. Modalidades de aplicación
@@ -55,7 +55,6 @@
 
 ## 6. Administración de ediciones
 
-- Cada edición tendrá sus propias escuelas, participantes, exámenes y resultados.
 - Se conservará el historial de ediciones anteriores.
 
 ## 7. Noticias y comunicación
