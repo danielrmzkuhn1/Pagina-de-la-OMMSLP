@@ -188,3 +188,38 @@ function validarDatos() {
         enviarCorreo();
     }
 }
+
+async function iniciarSesion(){
+    const correo = document.getElementById("correoInput").value;
+    const contrasena = document.getElementById("contraseña").value.trim();
+    const mensaje = document.getElementById("mensaje");
+
+    try {
+        const respuesta = await fetch("http://127.0.0.1:8000/iniciar-sesion", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ correo: correo, contrasena: contrasena})
+        });
+
+        const resp = await respuesta.json();
+        console.log(resp);
+
+        if(resp == "Correo innexistente"){
+            mensaje.textContent = "No existe una cuenta con ese correo. ¿Quieres crear una cuenta?";
+            const boton = document.createElement("button");
+            boton.textContent = "Crear cuenta";
+            boton.onclick = () => window.location.href = "crearCuenta.html";
+            mensaje.appendChild(boton);
+        }
+        else if(resp == "Contraseña incorrecta"){
+            mensaje.textContent = "Las contraseñas no coinciden";
+        }
+        else if(resp == "Contraseña correcta"){
+            window.location.href = "cuenta.html";
+        }
+    }
+    catch (error) {
+        console.error(error);
+        mensaje.textContent = "No se pudo iniciar sesion";
+    }
+}

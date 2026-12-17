@@ -65,8 +65,22 @@ def agregarCuentaEscuela(datos):
         print("Ocurrio un error:", e)
         raise Exception(f"No se pudo insertar a la DB: {e}")
 
-# if insertarVerificacion("hola@gmail.com", 123456):
-#     print("Se inserto el registro")
-# print(buscarMailVerificacion("hola@gmail.com"))
+def intentarIniciarSesion(correo, contrasena):
+    try:
+        consulta = """
+                SELECT password_hash FROM usuario
+                WHERE correo = %s
+                """
+        parametros = (correo, )
+        respuesta = hacerConsulta(consulta, parametros)
 
-# print(buscarEscuelaCCT("24ECB0003Y"))
+        if len(respuesta) == 0 :
+            return "Correo innexistente"
+        
+        elif respuesta[0][0] !=  hash.hash(contrasena): 
+            return "Contraseña incorrecta"
+        else:
+            return "Contraseña correcta"
+    except Exception as e:
+        print("Ocurrio un error:", e)
+        raise Exception(f"No se pudo iniciar sesion: {e}")

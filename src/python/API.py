@@ -59,3 +59,10 @@ async def guardarDatosEscuela(datos: dict = Body(...)):
         conexionDB.agregarCuentaEscuela(datos)
     except Exception as e:
         print("Ocurrio un error:", e)
+
+@app.post("/iniciar-sesion")
+async def iniciarSesion(datos: dict = Body(...)):
+    try:
+        return conexionDB.intentarIniciarSesion(datos["correo"], datos["contrasena"])
+    except Exception as e:
+        print("Ocurrio un error:", e)
