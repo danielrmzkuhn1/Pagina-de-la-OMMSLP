@@ -42,7 +42,7 @@ def registrarAlumnos(datos: Alumnos, escuela = Depends(escuelaActual)):
 
 @router.post("/agendar-horario")
 def agendarHorario(datos: Horario, escuela = Depends(escuelaActual)):
-    print(datos, escuela)
+    #print(datos, escuela)
     if datos.fecha_hora.tzinfo is None:
         raise HTTPException(status_code=400, detail="La fecha debe incluir zona horaria")
     fecha = datos.fecha_hora.astimezone(timezone.utc).replace(tzinfo=None)
