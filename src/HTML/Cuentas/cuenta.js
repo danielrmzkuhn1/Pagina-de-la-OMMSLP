@@ -47,13 +47,14 @@ async function cargarHorarios() {
 
 async function agendarHorario() {
     const valor = document.getElementById("fechaHora").value;
-    if (!valor) {
-        mensaje.textContent = "Elige la fecha y la hora.";
+    const grado = document.getElementById("gradoHorario").value;
+    if (!grado || !valor) {
+        mensaje.textContent = "Elige el grado, la fecha y la hora.";
         return;
     }
 
     try {
-        const datos = await pedir("/agendar-horario", { fecha_hora: new Date(valor).toISOString() });
+        const datos = await pedir("/agendar-horario", { id_categoria: Number(grado), fecha_hora: new Date(valor).toISOString() });
         mensaje.textContent = "Examen agendado. Clave de acceso: " + datos.clave;
         await cargarHorarios();
     } catch (error) {
@@ -82,7 +83,6 @@ function agregarFila() {
         fila.appendChild(input);
     }
 
-    fila.appendChild(crearSelect("id_categoria", categorias.map(c => [c.id, c.nombre]), "Grado"));
     fila.appendChild(crearSelect("genero", [
         ["FEMENINO", "Femenino"], ["MASCULINO", "Masculino"],
         ["OTRO", "Otro"], ["NO_ESPECIFICADO", "Prefiero no decir"]
@@ -108,12 +108,14 @@ document.getElementById("formAlumnos").addEventListener("submit", async (evento)
             nombre: valor("nombre"),
             apellidos: valor("apellidos"),
             genero: valor("genero"),
-            id_categoria: Number(valor("id_categoria"))
         };
     });
 
     try {
-        const datos = await pedir("/registrar-alumnos", { alumnos });
+        const datos = await pedir("/registrar-alumnos", {
+            id_categoria: Number(document.getElementById("gradoAlumnos").value),
+            alumnos
+        });
         mensaje.textContent = `Alumnos registrados: ${datos.registrados}`;
         document.getElementById("filas").replaceChildren();
         agregarFila();
@@ -129,6 +131,11 @@ async function iniciar() {
         const escuela = await pedir("/mi-cuenta");
         document.getElementById("nombreEscuela").textContent = escuela.nombre;
         categorias = await pedir("/categorias");
+        for (const id of ["gradoHorario", "gradoAlumnos"]) {
+            const select = document.getElementById(id);
+            select.add(new Option("Elige el grado", ""));
+            for (const c of categorias) select.add(new Option(c.nombre, c.id));
+        }
         agregarFila();
         await cargarHorarios();
     } catch (error) {

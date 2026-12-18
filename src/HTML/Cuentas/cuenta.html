@@ -21,6 +21,8 @@
         <section id="panelHorarios" hidden>
             <h2>Agendar examen en línea</h2>
             <label for="fechaHora">Fecha y hora</label>
+            <select id="gradoHorario"></select>
+            <label for="fechaHora">Fecha y hora</label>
             <input type="datetime-local" id="fechaHora">
             <button onclick="agendarHorario()">Agendar</button>
             <h3>Horarios agendados</h3>
@@ -30,6 +32,8 @@
         <section id="panelAlumnos" hidden>
             <h2>Registrar alumnos</h2>
             <form id="formAlumnos">
+                <label for="gradoAlumnos">Grado de estos alumnos</label>
+                <select id="gradoAlumnos" required></select>
                 <div id="filas"></div>
                 <button type="button" onclick="agregarFila()">Agregar otro alumno</button>
                 <button type="submit">Guardar alumnos</button>
