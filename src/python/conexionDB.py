@@ -65,6 +65,7 @@ def agregarCuentaEscuela(datos):
         print("Ocurrio un error:", e)
         raise Exception(f"No se pudo insertar a la DB: {e}")
 
+
 def intentarIniciarSesion(correo, contrasena):
     try:
         consulta = """
@@ -84,3 +85,12 @@ def intentarIniciarSesion(correo, contrasena):
     except Exception as e:
         print("Ocurrio un error:", e)
         raise Exception(f"No se pudo iniciar sesion: {e}")
+
+def obtenerTipoDeUsuario(correo):
+    consulta = "SELECT tipo FROM usuario WHERE correo = %s"
+    resultado = hacerConsulta(consulta, (correo,))
+
+    if len(resultado) == 0:
+        return None
+
+    return resultado[0][0]

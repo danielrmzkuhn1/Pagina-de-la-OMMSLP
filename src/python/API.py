@@ -63,11 +63,10 @@ async def guardarDatosEscuela(datos: dict = Body(...)):
 @app.post("/iniciar-sesion")
 async def iniciarSesion(datos: dict = Body(...)):
     try:
-        return conexionDB.intentarIniciarSesion(datos["correo"], datos["contrasena"])
+        resultado = conexionDB.intentarIniciarSesion(datos["correo"], datos["contrasena"])
+        tipo = None
+        if resultado == "Contraseña correcta":
+            tipo = conexionDB.obtenerTipoDeUsuario(datos["correo"])
+        return {"resultado": resultado, "tipo": tipo}
     except Exception as e:
         print("Ocurrio un error:", e)
-
-@app.get("/tipo-cuenta")
-def buscar_escuela(cct: str):
-    # Buscar escuela en BD
-    return {"cct": cct}
