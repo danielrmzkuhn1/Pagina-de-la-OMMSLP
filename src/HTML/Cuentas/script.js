@@ -151,7 +151,22 @@ async function iniciarSesion(){
             mensaje.textContent = "Las contraseñas no coinciden";
         }
         else if(resp == "Contraseña correcta"){
-            window.location.href = "cuenta.html";
+            async function buscarTipoCuenta() {
+                const respuesta = await fetch(
+                    `http://127.0.0.1:8000/tipo-cuenta?correo=${encodeURIComponent(correo)}`
+                );
+
+                const datos = await respuesta.json();
+
+                if(datos.tipo == "Escuela"){
+                    window.location.href = "cuenta.html";
+                }
+                else if(datos.tipo == "Administrador"){
+                    window.location.href = "cuentaAdmin.html";
+                }
+            }
+
+            buscarTipoCuenta();
         }
     }
     catch (error) {

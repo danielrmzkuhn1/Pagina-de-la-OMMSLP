@@ -66,3 +66,8 @@ async def iniciarSesion(datos: dict = Body(...)):
         return conexionDB.intentarIniciarSesion(datos["correo"], datos["contrasena"])
     except Exception as e:
         print("Ocurrio un error:", e)
+
+@app.get("/tipo-cuenta")
+def buscar_escuela(cct: str):
+    # Buscar escuela en BD
+    return {"cct": cct}
