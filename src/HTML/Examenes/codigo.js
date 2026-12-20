@@ -1,0 +1,38 @@
+const mensaje = document.getElementById("mensaje");
+
+////////// VALIDA EL CODIGO EN PYTHON Y PASA AL EXAMEN //////////////////////////////////
+
+async function entrar() {
+    const codigo = document.getElementById("codigo").value.trim();
+    const nombre = document.getElementById("nombre").value.trim();
+    const apellidos = document.getElementById("apellidos").value.trim();
+
+    if (!codigo || !nombre || !apellidos) {
+        mensaje.textContent = "Llena el código, tu nombre y tus apellidos.";
+        return;
+    }
+
+    try {
+        const respuesta = await fetch("http://127.0.0.1:8000/examen/iniciar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ codigo, nombre, apellidos })
+        });
+
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            mensaje.textContent = typeof datos.detail === "string" ? datos.detail : "Revisa los datos";
+            return;
+        }
+
+        sessionStorage.setItem("tokenExamen", datos.token);
+        window.location.href = "forms.html";
+
+    } catch (error) {
+        console.error(error);
+        mensaje.textContent = "No se pudo conectar con el servidor.";
+    }
+}

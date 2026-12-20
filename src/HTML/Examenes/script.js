@@ -1,24 +1,53 @@
+const API = "http://127.0.0.1:8000";
+const token = sessionStorage.getItem("tokenExamen");
 
-////////// CARGA LAS PREGUNTAS DESDE UN JSON //////////////////////////////////
+// Sin código no se puede ver el examen
+if (!token) {
+    window.location.href = "codigo.html";
+}
+
+const mensaje = document.getElementById("mensaje");
+
+async function pedir(ruta, cuerpo) {
+    const respuesta = await fetch(API + ruta, {
+        method: cuerpo ? "POST" : "GET",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: cuerpo ? JSON.stringify(cuerpo) : undefined
+    });
+
+    if (respuesta.status === 401) {
+        sessionStorage.removeItem("tokenExamen");
+        window.location.href = "codigo.html";
+    }
+
+    const datos = await respuesta.json();
+    if (!respuesta.ok) {
+        throw new Error(typeof datos.detail === "string" ? datos.detail : "Revisa los datos");
+    }
+    return datos;
+}
+
+
+////////// CARGA LAS PREGUNTAS DESDE PYTHON //////////////////////////////////
 async function cargarPreguntas(){
     try {
-        const respuesta = await fetch("preguntas.json");
+        const datos = await pedir("/examen/preguntas");
 
-        if (!respuesta.ok) {
-            throw new Error("No se pudo encontrar preguntas.json");
-        }
-
-        const datos = await respuesta.json();
+        document.getElementById("titulo").textContent = datos.titulo;
 
         const resultado = document.getElementById("resultado");
         resultado.innerHTML = "";
 
-        datos.preguntas.forEach((pregunta, i) => {
+        datos.preguntas.forEach(pregunta => {
             const contenedor = document.createElement("div");
             contenedor.className = "pregunta";
+            contenedor.dataset.id = pregunta.id;
 
             const label = document.createElement("label");
-            label.textContent = pregunta;
+            label.textContent = pregunta.enunciado;
 
             const input = document.createElement("input");
             input.type = "text";
@@ -36,9 +65,12 @@ async function cargarPreguntas(){
             resultado.appendChild(contenedor);
         });
 
+        document.getElementById("botonEnviar").hidden = false;
+
     } catch (error) {
         console.error(error);
-        document.getElementById("resultado").textContent = error.message;
+        document.getElementById("titulo").textContent = "Examen";
+        mensaje.textContent = error.message;
     }
 }
 
@@ -46,27 +78,22 @@ async function cargarPreguntas(){
 
 async function enviarRespuestas() {
 
-    const respuestas = [];
-    const i = 1;
+    const respuestas = [...document.querySelectorAll(".pregunta")].map(contenedor => ({
+        id_problema: Number(contenedor.dataset.id),
+        valor: contenedor.querySelector("input").value || null
+    }));
 
-    document.querySelectorAll(".pregunta").forEach(contenedor => {
+    try {
+        await pedir("/examen/enviar", { respuestas });
 
-        const respuesta = contenedor.querySelector("input").value;
+        sessionStorage.removeItem("tokenExamen");
+        document.getElementById("resultado").innerHTML = "";
+        document.getElementById("botonEnviar").hidden = true;
+        document.getElementById("titulo").textContent = "Examen enviado";
+        mensaje.textContent = "Tus respuestas se guardaron. Ya puedes cerrar esta página.";
 
-        respuestas.push(respuesta === "" ? null : Number(respuesta));
-
-    });
-    
-    const respuesta = await fetch("http://127.0.0.1:8000/guardar-respuestas", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(respuestas)
-    });
-
-    const datos = await respuesta.json();
-
-    console.log(datos);
+    } catch (error) {
+        mensaje.textContent = error.message;
+    }
 
 }

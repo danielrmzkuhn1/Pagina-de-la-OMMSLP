@@ -5,28 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Olimpiada Mexicana de Matemáticas en San Luis Potosí.">
     <title>OMMSLP</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+    <div class="login">
+        <h1 id="titulo">Cargando examen...</h1>
 
-    <div class = "login">
+        <div id="resultado"></div>
+
+        <button onclick="enviarRespuestas()" class="envio" id="botonEnviar" hidden>Enviar</button>
+
+        <p id="mensaje" role="status"></p>
+    </div>
+
     <script src="script.js"></script>
-
-    <div class="pregunta">
-        <label> Escribe tu nombre: </label>
-        <input type="text" id="Nombre">
-    </div>
-
-    <div class="pregunta">
-        <label> Escribe el codigo de tu escuela: </label>
-        <input type="text" id="Codigo">
-    </div>
-
-    <script>cargarPreguntas()</script>
-
-    <div id="resultado"></div>
-
-    <button onclick="enviarRespuestas()" class = "envio">Enviar</button>
-    </div>
 </body>
 </html>
