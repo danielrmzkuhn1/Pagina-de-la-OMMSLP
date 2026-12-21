@@ -88,6 +88,10 @@ function agregarFila() {
         ["OTRO", "Otro"], ["NO_ESPECIFICADO", "Prefiero no decir"]
     ], "Género"));
 
+    const puntaje = document.createElement("input");
+    Object.assign(puntaje, { name: "puntaje", type: "number", placeholder: "Puntaje", required: true, min: 0, step: 1 });
+    fila.appendChild(puntaje);
+
     const quitar = document.createElement("button");
     quitar.type = "button";
     quitar.textContent = "Quitar";
@@ -108,6 +112,7 @@ document.getElementById("formAlumnos").addEventListener("submit", async (evento)
             nombre: valor("nombre"),
             apellidos: valor("apellidos"),
             genero: valor("genero"),
+            puntaje: Number(valor("puntaje")),
         };
     });
 

@@ -119,12 +119,35 @@ def obtenerEdicionActual():
     hacerConsulta("INSERT IGNORE INTO edicion (anio) VALUES (%s)", (anio,))
     return hacerConsulta("SELECT id_edicion FROM edicion WHERE anio = %s", (anio,))[0][0]
 
-def registrarAlumnos(cct, id_categoria, alumnos, medio):
+def buscarExamenDisponible(id_edicion, id_categoria):
+    # Las fechas de la base están en UTC
+    consulta = """
+        SELECT ex.id_examen, ex.titulo
+        FROM examen ex
+        JOIN etapa e ON e.id_etapa = ex.id_etapa
+        JOIN examen_categoria ec ON ec.id_examen = ex.id_examen
+        WHERE e.id_edicion = %s AND ec.id_categoria = %s AND ex.estado = 'publicado'
+          AND (ex.disponible_desde IS NULL OR ex.disponible_desde <= UTC_TIMESTAMP())
+          AND (ex.disponible_hasta IS NULL OR ex.disponible_hasta >= UTC_TIMESTAMP())
+        ORDER BY e.fecha_inicio DESC, ex.id_examen DESC
+        LIMIT 1
+    """
+    resultado = hacerConsulta(consulta, (id_edicion, id_categoria))
+
+    if len(resultado) == 0:
+        return None
+
+    return {"id": resultado[0][0], "titulo": resultado[0][1]}
+
+def registrarAlumnos(cct, id_categoria, alumnos, medio, id_usuario):
     """Guarda todos los alumnos o ninguno. Lanza ValueError con el motivo si alguno no es válido."""
-    if not existeCategoria(id_categoria):
-        raise ValueError("Grado no válido")
 
     id_edicion = obtenerEdicionActual()
+    examen = buscarExamenDisponible(id_edicion, id_categoria)
+
+    if examen is None:
+        raise ValueError("Todavía no hay un examen publicado para este grado")
+
     conexion = conectar()
     try:
         cursor = conexion.cursor(buffered=True)
@@ -139,8 +162,6 @@ def registrarAlumnos(cct, id_categoria, alumnos, medio):
             apellidos = " ".join(alumno["apellidos"].split())
             if not nombre or not apellidos:
                 raise ValueError(f"Alumno {numero}: falta nombre o apellidos")
-            if alumno["genero"] not in ("MASCULINO", "FEMENINO", "OTRO", "NO_ESPECIFICADO"):
-                raise ValueError(f"Alumno {numero}: género no válido")
 
             cursor.execute("""
                 SELECT 1 FROM participacion p
@@ -157,6 +178,13 @@ def registrarAlumnos(cct, id_categoria, alumnos, medio):
                     (id_participante, id_edicion, cct, id_categoria, id_escuela_edicion, medio_registro)
                 VALUES (%s, %s, %s, %s, %s, %s)
             """, (cursor.lastrowid, id_edicion, cct, id_categoria, id_escuela_edicion, medio))
+
+            cursor.execute("""
+                INSERT INTO aplicacion_examen
+                    (id_participacion, id_examen, id_usuario_captura, modalidad,
+                        tipo_datos_recibidos, estado, puntaje_total, tipo_calificacion)
+                VALUES (%s, %s, %s, 'impreso_escuela', 'puntaje_total', 'calificada', %s, 'capturada')
+            """, (cursor.lastrowid, examen["id"], id_usuario, alumno["puntaje"]))
 
         conexion.commit()
         return len(alumnos)

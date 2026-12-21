@@ -11,6 +11,7 @@ class Alumno(BaseModel):
     nombre: str = Field(max_length=120)
     apellidos: str = Field(max_length=180)
     genero: str
+    puntaje: int = Field(ge=0)
 
 class Alumnos(BaseModel):
     id_categoria: int
@@ -32,7 +33,7 @@ def categorias(escuela = Depends(escuelaActual)):
 def registrarAlumnos(datos: Alumnos, escuela = Depends(escuelaActual)):
     try:
         alumnos = [alumno.model_dump() for alumno in datos.alumnos]
-        registrados = conexionDB.registrarAlumnos(escuela["cct"], datos.id_categoria, alumnos, "Registro manual")
+        registrados = conexionDB.registrarAlumnos(escuela["cct"], datos.id_categoria, alumnos, "Registro manual", escuela["id_usuario"])
         return {"registrados": registrados}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
