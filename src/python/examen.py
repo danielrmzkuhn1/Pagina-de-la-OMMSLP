@@ -56,13 +56,9 @@ def iniciar(datos: Inicio):
         if examen is None:
             raise ValueError("Todavía no hay un examen disponible para tu grado")
 
-        id_participacion = conexionDB.buscarParticipacion(
-            horario["cct"], horario["id_edicion"], horario["id_categoria"], nombre, apellidos
+        id_aplicacion = conexionDB.iniciarExamenEnLinea(
+            horario["cct"], horario["id_edicion"], horario["id_categoria"], examen["id"], nombre, apellidos
         )
-        if id_participacion is None:
-            raise ValueError("No encontramos tu registro. Revisa tu nombre o pide a tu profesor que te registre")
-
-        id_aplicacion = conexionDB.iniciarAplicacion(id_participacion, examen["id"])
         return {"token": crearToken(id_aplicacion), "titulo": examen["titulo"]}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

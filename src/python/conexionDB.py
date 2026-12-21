@@ -118,48 +118,57 @@ def buscarExamenDisponible(id_edicion, id_categoria):
 
     return {"id": resultado[0][0], "titulo": resultado[0][1]}
 
-def buscarParticipacion(cct, id_edicion, id_categoria, nombre, apellidos):
-    consulta = """
-        SELECT p.id_participacion
-        FROM participacion p
-        JOIN participante a ON a.id_participante = p.id_participante
-        WHERE p.cct = %s AND p.id_edicion = %s AND p.id_categoria = %s
-          AND a.nombre = %s AND a.apellidos = %s
-    """
-    resultado = hacerConsulta(consulta, (cct, id_edicion, id_categoria, nombre, apellidos))
+def iniciarExamenEnLinea(cct, id_edicion, id_categoria, id_examen, nombre, apellidos):
+    """Registra al alumno (si no estaba) con la escuela y el grado del código y marca que empezó el examen.
+    Si ya lo había empezado sin enviarlo, lo retoma. Lanza ValueError si ya lo presentó."""
+    conexion = conectar()
+    try:
+        cursor = conexion.cursor(buffered=True)
 
-    if len(resultado) == 0:
-        return None
+        cursor.execute("INSERT IGNORE INTO escuela_edicion (cct, id_edicion) VALUES (%s, %s)", (cct, id_edicion))
+        # FOR UPDATE evita que dos alumnos con el mismo nombre entren al mismo tiempo y se dupliquen
+        cursor.execute("SELECT id_escuela_edicion FROM escuela_edicion WHERE cct = %s AND id_edicion = %s FOR UPDATE", (cct, id_edicion))
+        id_escuela_edicion = cursor.fetchone()[0]
 
-    return resultado[0][0]
+        cursor.execute("""
+            SELECT p.id_participacion
+            FROM participacion p
+            JOIN participante a ON a.id_participante = p.id_participante
+            WHERE p.cct = %s AND p.id_edicion = %s AND p.id_categoria = %s
+              AND a.nombre = %s AND a.apellidos = %s
+        """, (cct, id_edicion, id_categoria, nombre, apellidos))
+        existente = cursor.fetchone()
 
-def iniciarAplicacion(id_participacion, id_examen):
-    """Registra que el alumno empezó el examen. Si ya lo había empezado sin enviarlo, lo retoma."""
-    consulta = "SELECT id_aplicacion, estado FROM aplicacion_examen WHERE id_participacion = %s AND id_examen = %s"
+        if existente:
+            id_participacion = existente[0]
 
-    for _ in range(2):
-        existente = hacerConsulta(consulta, (id_participacion, id_examen))
-        if len(existente) > 0:
-            if existente[0][1] != "en_progreso":
-                raise ValueError("Ya presentaste este examen")
-            return existente[0][0]
-
-        conexion = conectar()
-        try:
-            cursor = conexion.cursor()
+            cursor.execute("SELECT id_aplicacion, estado FROM aplicacion_examen WHERE id_participacion = %s AND id_examen = %s",
+                           (id_participacion, id_examen))
+            aplicacion = cursor.fetchone()
+            if aplicacion:
+                if aplicacion[1] != "en_progreso":
+                    raise ValueError("Ya presentaste este examen")
+                return aplicacion[0]
+        else:
+            cursor.execute("INSERT INTO participante (nombre, apellidos) VALUES (%s, %s)", (nombre, apellidos))
             cursor.execute("""
-                INSERT INTO aplicacion_examen
-                    (id_participacion, id_examen, modalidad, tipo_datos_recibidos, estado, fecha_inicio)
-                VALUES (%s, %s, 'en_linea_escuela', 'respuestas', 'en_progreso', UTC_TIMESTAMP())
-            """, (id_participacion, id_examen))
-            conexion.commit()
-            return cursor.lastrowid
-        except mysql.connector.IntegrityError:
-            continue  # alguien la creó al mismo tiempo, se vuelve a buscar
-        finally:
-            conexion.close()
+                INSERT INTO participacion
+                    (id_participante, id_edicion, cct, id_categoria, id_escuela_edicion, medio_registro)
+                VALUES (%s, %s, %s, %s, %s, 'En línea')
+            """, (cursor.lastrowid, id_edicion, cct, id_categoria, id_escuela_edicion))
+            id_participacion = cursor.lastrowid
 
-    raise Exception("No se pudo iniciar el examen")
+        cursor.execute("""
+            INSERT INTO aplicacion_examen
+                (id_participacion, id_examen, modalidad, tipo_datos_recibidos, estado, fecha_inicio)
+            VALUES (%s, %s, 'en_linea_escuela', 'respuestas', 'en_progreso', UTC_TIMESTAMP())
+        """, (id_participacion, id_examen))
+        id_aplicacion = cursor.lastrowid
+
+        conexion.commit()
+        return id_aplicacion
+    finally:
+        conexion.close()  # si no hubo commit, no se guarda nada
 
 def obtenerPreguntasDeAplicacion(id_aplicacion):
     consulta = """
