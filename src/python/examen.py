@@ -43,15 +43,11 @@ def iniciar(datos: Inicio):
     try:
         nombre = " ".join(datos.nombre.split())
         apellidos = " ".join(datos.apellidos.split())
-        if not nombre or not apellidos:
-            raise ValueError("Escribe tu nombre y apellidos")
 
         horario = conexionDB.buscarHorarioPorClave(datos.codigo.strip().upper())
         if horario is None:
             raise ValueError("Código no válido")
-        if horario["id_categoria"] is None:
-            raise ValueError("Este código no tiene un grado asignado. Pide a tu escuela que agende el examen de nuevo")
-
+    
         examen = conexionDB.buscarExamenDisponible(horario["id_edicion"], horario["id_categoria"])
         if examen is None:
             raise ValueError("Todavía no hay un examen disponible para tu grado")
