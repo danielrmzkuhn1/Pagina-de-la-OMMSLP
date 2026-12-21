@@ -104,7 +104,7 @@ def obtenerEscuelaDeUsuario(id_usuario):
     if len(resultado) == 0:
         return None
 
-    return {"cct": resultado[0][0], "nombre": resultado[0][1]}
+    return {"id_usuario": id_usuario, "cct": resultado[0][0], "nombre": resultado[0][1]}
 
 def obtenerCategorias():
     consulta = "SELECT id_categoria, nombre FROM categoria ORDER BY id_categoria"
