@@ -1,9 +1,11 @@
 from fastapi import FastAPI, Body, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import correo, conexionDB, generadorCodigo, hash
+import panel
 from typing import List, Optional
 
 app = FastAPI()
+app.include_router(panel.router)
 
 app.add_middleware(
     CORSMiddleware,

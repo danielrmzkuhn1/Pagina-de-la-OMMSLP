@@ -94,3 +94,17 @@ def obtenerTipoDeUsuario(correo):
         return None
 
     return resultado[0][0]
+
+def obtenerCategorias():
+    consulta = "SELECT id_categoria, nombre FROM categoria ORDER BY id_categoria"
+    return [{"id": i, "nombre": n} for i, n in hacerConsulta(consulta)]
+
+def obtenerResultadosCategoria(id_categoria):
+    consulta = """SELECT p.nombre, p.apellidos, e.nombre, puntaje_total FROM aplicacion_examen a
+                JOIN participacion part ON part.id_participacion = a.id_participacion
+                JOIN participante p ON p.id_participante = part.id_participante
+                JOIN escuela e ON e.cct = part.cct
+                WHERE part.id_categoria = %s
+                """
+
+    return hacerConsulta(consulta, (id_categoria, ))
