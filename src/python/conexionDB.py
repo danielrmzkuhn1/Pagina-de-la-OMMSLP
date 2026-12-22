@@ -2,6 +2,7 @@ import mysql.connector
 import os
 import hash
 import secrets
+import json
 from datetime import datetime, timedelta
 
 cursor = None
