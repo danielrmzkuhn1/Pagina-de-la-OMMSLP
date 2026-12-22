@@ -192,6 +192,7 @@ def obtenerPreguntasDeAplicacion(id_aplicacion):
 def guardarRespuestas(id_aplicacion, respuestas):
     """respuestas: diccionario {id_problema: valor o None}. Guarda todo o nada."""
     conexion = conectar()
+    #print(respuestas)
     try:
         cursor = conexion.cursor(buffered=True)
 
@@ -207,17 +208,24 @@ def guardarRespuestas(id_aplicacion, respuestas):
             raise ValueError("Las respuestas no corresponden a este examen")
 
         # Se guarda una fila por pregunta; las que quedaron en blanco van como NULL
+        puntaje_total = 0
         for id_problema in problemas:
+            cursor.execute("SELECT respuesta_correcta, puntaje FROM problema WHERE id_problema = %s", (id_problema, ))
+            fila = cursor.fetchone()
+            puntaje_obtenido = 0
+            if fila[0] == respuestas.get(id_problema): 
+                puntaje_obtenido = fila[1]
             cursor.execute(
-                "INSERT INTO respuesta (id_aplicacion, id_problema, valor_respuesta) VALUES (%s, %s, %s)",
-                (id_aplicacion, id_problema, respuestas.get(id_problema))
+                "INSERT INTO respuesta (id_aplicacion, id_problema, valor_respuesta, puntaje_obtenido) VALUES (%s, %s, %s, %s)",
+                (id_aplicacion, id_problema, respuestas.get(id_problema), puntaje_obtenido)
             )
+            puntaje_total+=puntaje_obtenido
 
         cursor.execute("""
-            UPDATE aplicacion_examen SET estado = 'entregada', fecha_entrega = UTC_TIMESTAMP()
+            UPDATE aplicacion_examen SET estado = 'entregada', fecha_entrega = UTC_TIMESTAMP(), puntaje_total = %s
             WHERE id_aplicacion = %s
-        """, (id_aplicacion,))
-
+        """, (puntaje_total, id_aplicacion,))
+    
         conexion.commit()
     finally:
         conexion.close()  # si no hubo commit, no se guarda nada
