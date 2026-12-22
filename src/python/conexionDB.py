@@ -211,10 +211,10 @@ def guardarRespuestas(id_aplicacion, respuestas):
         puntaje_total = 0
         for id_problema in problemas:
             cursor.execute("SELECT respuesta_correcta, puntaje FROM problema WHERE id_problema = %s", (id_problema, ))
-            fila = cursor.fetchone()
+            correcta, puntaje = cursor.fetchone()
             puntaje_obtenido = 0
-            if fila[0] == respuestas.get(id_problema): 
-                puntaje_obtenido = fila[1]
+            if correcta == respuestas.get(id_problema): 
+                puntaje_obtenido = puntaje
             cursor.execute(
                 "INSERT INTO respuesta (id_aplicacion, id_problema, valor_respuesta, puntaje_obtenido) VALUES (%s, %s, %s, %s)",
                 (id_aplicacion, id_problema, respuestas.get(id_problema), puntaje_obtenido)
