@@ -3,27 +3,27 @@
 ## 1. Registro de escuelas
 
 - Las escuelas podran crear una cuenta en la pagina por medio del cct de la escuela ✅
-- Las escuelas podrán solicitar su participación mediante la página web.
-- Las escuelas podran agendar horarios para aplicar el examen en linea, a los cuales se les dara una clave de acceso para poder presentarlo
-- Las escuelas podrán registrar varios alumnos desde su panel.
-- No se utilizarán archivos de Excel para recibir registros de participantes.
+- Las escuelas podrán solicitar su participación mediante la página web. ✅
+- Las escuelas podran agendar horarios para aplicar el examen en linea, a los cuales se les dara una clave de acceso para poder presentarlo ✅
+- Las escuelas podrán registrar varios alumnos desde su panel. 🌗
+- No se utilizarán archivos de Excel para recibir registros de participantes. ✅
 - El sistema validará los datos y ayudará a detectar registros duplicados.
 
 ## 2. Registro de participantes
 
 - Las escuelas capturarán directamente en la página la información de sus alumnos.
-- Los participantes se clasificarán por grado escolar, desde 4.º de primaria hasta 6.º semestre de preparatoria.
+- Los participantes se clasificarán por grado escolar, desde 4.º de primaria hasta 6.º semestre de preparatoria. ✅
 
 ## 3. Modalidades de aplicación
 
 **Modalidad A: Examen impreso**
 - La escuela imprime y aplica el examen.
 - Captura los resultados de sus alumnos directamente en la página.
-- No tendrá que enviar archivos de Excel.
+- No tendrá que enviar archivos de Excel. ✅
 
 **Modalidad B: Examen en línea mediante una escuela**
-- La escuela proporciona un salón de cómputo.
-- Los alumnos presentan individualmente el examen desde la página.
+- La escuela proporciona un salón de cómputo. ✅
+- Los alumnos presentan individualmente el examen desde la página. 
 - Las respuestas se almacenan automáticamente.
 
 **Modalidad C: Examen individual**

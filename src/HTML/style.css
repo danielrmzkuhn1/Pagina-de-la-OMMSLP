@@ -180,10 +180,17 @@ body {
 
 }
 
-
 #resultado:not([hidden]) {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin-top: 10px;
 }
+
+.acciones, .fila-alumno {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fila-alumno { margin-bottom: 10px; }

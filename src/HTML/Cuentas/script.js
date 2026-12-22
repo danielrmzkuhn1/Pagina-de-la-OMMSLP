@@ -137,8 +137,8 @@ async function iniciarSesion(){
             body: JSON.stringify({ correo: correo, contrasena: contrasena})
         });
 
-        const resp = await respuesta.json();
-        console.log(resp);
+        const datos = await respuesta.json();
+        const resp = datos.resultado;
 
         if(resp == "Correo innexistente"){
             mensaje.textContent = "No existe una cuenta con ese correo. ¿Quieres crear una cuenta?";
@@ -151,6 +151,7 @@ async function iniciarSesion(){
             mensaje.textContent = "Las contraseñas no coinciden";
         }
         else if(resp == "Contraseña correcta"){
+            sessionStorage.setItem("token", datos.token);
             window.location.href = "cuenta.html";
         }
     }

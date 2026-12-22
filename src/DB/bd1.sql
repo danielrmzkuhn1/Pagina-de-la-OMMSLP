@@ -138,17 +138,6 @@ CREATE TABLE participacion (
     UNIQUE KEY uq_participante_por_edicion (id_participante, id_edicion),
     KEY ix_participacion_edicion_categoria (id_edicion, id_categoria),
     KEY ix_participacion_escuela (id_escuela),
-    CONSTRAINT ck_participacion_medio
-        CHECK (medio_registro IN ('escuela', 'individual')),
-    -- En el registro escolar debe existir la inscripcion de la escuela.
-    -- En el registro individual se conserva la escuela de procedencia,
-    -- aunque esta no se haya inscrito en esa edicion.
-    CONSTRAINT ck_participacion_tipo_registro
-        CHECK (
-            (medio_registro = 'escuela' AND id_escuela_edicion IS NOT NULL)
-            OR
-            (medio_registro = 'individual' AND id_escuela_edicion IS NULL)
-        ),
     CONSTRAINT fk_participacion_participante
         FOREIGN KEY (id_participante) REFERENCES participante (id_participante)
         ON UPDATE CASCADE ON DELETE RESTRICT,
@@ -169,6 +158,9 @@ CREATE TABLE participacion (
 			(id_escuela_edicion, id_escuela, id_edicion)
 		ON UPDATE RESTRICT ON DELETE RESTRICT
 ) ENGINE=InnoDB;
+
+ALTER TABLE participacion
+DROP CHECK ck_participacion_tipo_registro;
 
 -- ============================================================
 -- 4. ETAPAS Y EXAMENES
@@ -374,9 +366,29 @@ DO
     WHERE expiracion < NOW();
     
 USE omm_slp;
-SHOW EVENTS LIKE 'borrar_verificaciones'
-    
+SHOW EVENTS LIKE 'borrar_verificaciones';
 
+USE omm_slp;
+
+-- En bd1.sql estas tablas apuntaban a escuela.id_escuela, que no existe.
+-- La llave de escuela es cct.
+
+CREATE TABLE IF NOT EXISTS horario_examen (
+    id_horario INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    cct VARCHAR(10) NOT NULL,
+    fecha_hora DATETIME NOT NULL,   -- UTC
+    clave_acceso CHAR(8) NOT NULL,
+    id_categoria INT UNSIGNED NULL,
+    
+    PRIMARY KEY (id_horario),
+    UNIQUE KEY uq_clave (clave_acceso),
+    FOREIGN KEY (cct) REFERENCES escuela (cct),
+    FOREIGN KEY (id_edicion) REFERENCES edicion (id_edicion),
+	FOREIGN KEY (id_categoria) REFERENCES categoria (id_categoria),
+    INDEX idx_horario_escuela (cct, id_categoria, fecha_hora)
+
+) ENGINE=InnoDB;
+    
 -- ============================================================
 -- NOTAS DE DISENO Y VALIDACIONES PENDIENTES
 -- ============================================================
