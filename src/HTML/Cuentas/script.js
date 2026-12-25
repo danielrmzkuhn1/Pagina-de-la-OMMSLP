@@ -140,19 +140,30 @@ async function iniciarSesion(){
         const datos = await respuesta.json();
         const resp = datos.resultado;
 
-        if(resp == "Correo innexistente"){
+        if(resp["resultado"] == "Correo innexistente"){
             mensaje.textContent = "No existe una cuenta con ese correo. ¿Quieres crear una cuenta?";
             const boton = document.createElement("button");
             boton.textContent = "Crear cuenta";
             boton.onclick = () => window.location.href = "crearCuenta.html";
             mensaje.appendChild(boton);
         }
-        else if(resp == "Contraseña incorrecta"){
+        else if(resp["resultado"] == "Contraseña incorrecta"){
             mensaje.textContent = "Las contraseñas no coinciden";
         }
-        else if(resp == "Contraseña correcta"){
-            sessionStorage.setItem("token", datos.token);
-            window.location.href = "cuenta.html";
+        else if(resp["resultado"] == "Contraseña correcta"){
+
+            const paginas = {
+                "Escuela": "cuenta.html",
+                "Administrador": "cuentaAdmin.html"
+            };
+
+            if (paginas[resp["tipo"]]) {
+                window.location.href = paginas[resp["tipo"]];
+            } else {
+                mensaje.textContent = "Tipo de cuenta no reconocido";
+            }
+
+            buscarTipoCuenta();
         }
     }
     catch (error) {

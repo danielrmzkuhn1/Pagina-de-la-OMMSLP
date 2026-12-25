@@ -70,6 +70,7 @@ def agregarCuentaEscuela(datos):
         print("Ocurrio un error:", e)
         raise Exception(f"No se pudo insertar a la DB: {e}")
 
+
 def intentarIniciarSesion(correo, contrasena):
     try:
         consulta = """
@@ -145,6 +146,9 @@ def iniciarExamenEnLinea(cct, id_edicion, id_categoria, id_examen, nombre, apell
 def buscarHorarioPorClave(clave):
     consulta = "SELECT cct, id_edicion, id_categoria FROM horario_examen WHERE clave_acceso = %s"
     resultado = hacerConsulta(consulta, (clave,))
+def obtenerTipoDeUsuario(correo):
+    consulta = "SELECT tipo FROM usuario WHERE correo = %s"
+    resultado = hacerConsulta(consulta, (correo,))
 
     if len(resultado) == 0:
         return None
@@ -186,6 +190,7 @@ def obtenerEscuelaDeUsuario(id_usuario):
         return None
 
     return {"id_usuario": id_usuario, "cct": resultado[0][0], "nombre": resultado[0][1]}
+    return resultado[0][0]
 
 def obtenerCategorias():
     consulta = "SELECT id_categoria, nombre FROM categoria ORDER BY id_categoria"
@@ -348,3 +353,12 @@ def guardarRespuestas(id_aplicacion, respuestas):
         conexion.commit()
     finally:
         conexion.close()  # si no hubo commit, no se guarda nada
+def obtenerResultadosCategoria(id_categoria):
+    consulta = """SELECT p.nombre, p.apellidos, e.nombre, puntaje_total FROM aplicacion_examen a
+                JOIN participacion part ON part.id_participacion = a.id_participacion
+                JOIN participante p ON p.id_participante = part.id_participante
+                JOIN escuela e ON e.cct = part.cct
+                WHERE part.id_categoria = %s
+                """
+
+    return hacerConsulta(consulta, (id_categoria, ))

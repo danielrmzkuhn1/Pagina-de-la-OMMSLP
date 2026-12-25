@@ -1,7 +1,9 @@
 import hmac
 import hashlib
+from pathlib import Path
 
-with open(".claveHash.txt", "r", encoding="utf-8") as f:
+ruta = Path(__file__).parent / ".claveHash.txt"
+with open(ruta, "r", encoding="utf-8") as f:
     clave = f.read()
 
 def hash(codigo):

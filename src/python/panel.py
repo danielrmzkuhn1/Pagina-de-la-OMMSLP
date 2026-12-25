@@ -63,4 +63,6 @@ def agendarHorario(datos: Horario, escuela = Depends(escuelaActual)):
 def misHorarios(escuela = Depends(escuelaActual)):
     return conexionDB.obtenerHorarios(escuela["cct"])
 
-#print agendarHorario()
+@router.get("/resultados_grado")
+def resultados(id_categoria: int): 
+    return conexionDB.obtenerResultadosCategoria(id_categoria)
