@@ -26,7 +26,7 @@ def miCuenta(escuela = Depends(escuelaActual)):
     return escuela
 
 @router.get("/categorias")
-def categorias(escuela = Depends(escuelaActual)):
+def categorias():
     return conexionDB.obtenerCategorias()
 
 @router.post("/registrar-alumnos")

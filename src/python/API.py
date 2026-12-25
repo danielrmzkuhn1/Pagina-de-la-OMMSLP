@@ -61,8 +61,10 @@ async def iniciarSesion(datos: dict = Body(...)):
     try:
         resultado = conexionDB.intentarIniciarSesion(datos["correo"], datos["contrasena"])
         token = None
+        tipo = None
         if resultado == "Contraseña correcta":
             token = sesion.crearToken(datos["correo"])
-        return {"resultado": resultado, "token": token}
+            tipo = conexionDB.obtenerTipoDeUsuario(datos["correo"])
+        return {"resultado": resultado, "token": token, "tipo": tipo}
     except Exception as e:
         print("Ocurrio un error:", e)

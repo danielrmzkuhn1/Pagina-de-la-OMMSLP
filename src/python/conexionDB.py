@@ -146,6 +146,12 @@ def iniciarExamenEnLinea(cct, id_edicion, id_categoria, id_examen, nombre, apell
 def buscarHorarioPorClave(clave):
     consulta = "SELECT cct, id_edicion, id_categoria FROM horario_examen WHERE clave_acceso = %s"
     resultado = hacerConsulta(consulta, (clave,))
+
+    if len(resultado) == 0:
+        return None
+
+    return {"cct": resultado[0][0], "id_edicion": resultado[0][1], "id_categoria": resultado[0][2]}
+
 def obtenerTipoDeUsuario(correo):
     consulta = "SELECT tipo FROM usuario WHERE correo = %s"
     resultado = hacerConsulta(consulta, (correo,))
@@ -153,7 +159,7 @@ def obtenerTipoDeUsuario(correo):
     if len(resultado) == 0:
         return None
 
-    return {"cct": resultado[0][0], "id_edicion": resultado[0][1], "id_categoria": resultado[0][2]}
+    return resultado[0][0]
 
 def obtenerIdUsuario(correo):
     consulta = "SELECT id_usuario FROM usuario WHERE correo = %s"
@@ -190,7 +196,6 @@ def obtenerEscuelaDeUsuario(id_usuario):
         return None
 
     return {"id_usuario": id_usuario, "cct": resultado[0][0], "nombre": resultado[0][1]}
-    return resultado[0][0]
 
 def obtenerCategorias():
     consulta = "SELECT id_categoria, nombre FROM categoria ORDER BY id_categoria"
