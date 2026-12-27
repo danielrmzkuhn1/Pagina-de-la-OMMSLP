@@ -32,17 +32,32 @@ function mostrar(id) {
     }
 }
 
+function cerrarSesion() {
+    sessionStorage.removeItem("token");
+    window.location.replace("../Info/inicio.html");
+}
+
 ////////// HORARIOS //////////////////////////////////
 
 async function cargarHorarios() {
     const lista = document.getElementById("listaHorarios");
     const horarios = await pedir("/mis-horarios");
 
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);    
+    const vigentes = horarios.filter(h => new Date(h.fecha_hora) >= hoy);
+
     lista.replaceChildren(...horarios.map(h => {
         const li = document.createElement("li");
         li.textContent = `${new Date(h.fecha_hora).toLocaleString("es-MX")}. Clave de acceso: ${h.clave}`;
         return li;
     }));
+
+    if (vigentes.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "No hay exámenes programados.";
+        lista.appendChild(li);
+    }
 }
 
 async function agendarHorario() {

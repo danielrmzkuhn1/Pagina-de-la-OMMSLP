@@ -14,6 +14,7 @@ class Inicio(BaseModel):
     codigo: str = Field(max_length=20)
     nombre: str = Field(max_length=120)
     apellidos: str = Field(max_length=180)
+    genero: str = Field(max_length=30)
 
 class Respuesta(BaseModel):
     id_problema: int
@@ -43,6 +44,7 @@ def iniciar(datos: Inicio):
     try:
         nombre = " ".join(datos.nombre.split())
         apellidos = " ".join(datos.apellidos.split())
+        genero = "".join(datos.genero)
 
         horario = conexionDB.buscarHorarioPorClave(datos.codigo.strip().upper())
         if horario is None:
@@ -53,7 +55,7 @@ def iniciar(datos: Inicio):
             raise ValueError("Todavía no hay un examen disponible para tu grado")
 
         id_aplicacion = conexionDB.iniciarExamenEnLinea(
-            horario["cct"], horario["id_edicion"], horario["id_categoria"], examen["id"], nombre, apellidos
+            horario["cct"], horario["id_edicion"], horario["id_categoria"], examen["id"], nombre, apellidos, genero
         )
         return {"token": crearToken(id_aplicacion), "titulo": examen["titulo"]}
     except ValueError as e:

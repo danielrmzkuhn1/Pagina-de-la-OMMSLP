@@ -6,9 +6,10 @@ async function entrar() {
     const codigo = document.getElementById("codigo").value.trim();
     const nombre = document.getElementById("nombre").value.trim();
     const apellidos = document.getElementById("apellidos").value.trim();
+    const genero = document.getElementById("genero").value.trim();
 
-    if (!codigo || !nombre || !apellidos) {
-        mensaje.textContent = "Llena el código, tu nombre y tus apellidos.";
+    if (!codigo || !nombre || !apellidos || !genero) {
+        mensaje.textContent = "Llena el código, tu nombre, tus apellidos y tu genero.";
         return;
     }
 
@@ -18,7 +19,7 @@ async function entrar() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ codigo, nombre, apellidos })
+            body: JSON.stringify({ codigo, nombre, apellidos, genero})
         });
 
         const datos = await respuesta.json();

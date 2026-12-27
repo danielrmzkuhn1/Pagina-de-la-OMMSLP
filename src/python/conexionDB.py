@@ -91,7 +91,7 @@ def intentarIniciarSesion(correo, contrasena):
         print("Ocurrio un error:", e)
         raise Exception(f"No se pudo iniciar sesion: {e}")
 
-def iniciarExamenEnLinea(cct, id_edicion, id_categoria, id_examen, nombre, apellidos):
+def iniciarExamenEnLinea(cct, id_edicion, id_categoria, id_examen, nombre, apellidos, genero):
     """Registra al alumno (si no estaba) con la escuela y el grado del código y marca que empezó el examen.
     Si ya lo había empezado sin enviarlo, lo retoma. Lanza ValueError si ya lo presentó."""
     conexion = conectar()
@@ -123,7 +123,7 @@ def iniciarExamenEnLinea(cct, id_edicion, id_categoria, id_examen, nombre, apell
                     raise ValueError("Ya presentaste este examen")
                 return aplicacion[0]
         else:
-            cursor.execute("INSERT INTO participante (nombre, apellidos) VALUES (%s, %s)", (nombre, apellidos))
+            cursor.execute("INSERT INTO participante (nombre, apellidos, genero) VALUES (%s, %s, %s)", (nombre, apellidos, genero))
             cursor.execute("""
                 INSERT INTO participacion
                     (id_participante, id_edicion, cct, id_categoria, id_escuela_edicion, medio_registro)

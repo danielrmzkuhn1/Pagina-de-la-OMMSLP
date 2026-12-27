@@ -3,7 +3,6 @@
     --white: #ffffff;
     --ink: #083c00;
     --black: #000000;
-    --radius: 14px;
     --shadow: 0 12px 32px rgba(16, 43, 80, .08);
 }
 
@@ -194,3 +193,66 @@ body {
 }
 
 .fila-alumno { margin-bottom: 10px; }
+
+
+/* Cuenta de escuela */
+.brand { color: var(--ink); text-decoration: none; }
+
+.barra-cuenta {
+    min-height: 52px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.barra-cuenta a { color: var(--white); text-decoration: none; }
+
+.cuenta {
+    width: min(1100px, calc(100% - 40px));
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.cuenta section, .cuenta form {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.cuenta section {
+    padding: 24px;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+}
+.cuenta [hidden] { display: none; }
+
+.cuenta .acciones, .cuenta .fila-alumno { justify-content: center; }
+.cuenta ul { list-style: none; padding: 0; margin: 0; }
+
+.cuenta input, .cuenta select {
+    padding: 9px 12px;
+    border: 1px solid #c4c4c4;
+    border-radius: 3px;
+    font: inherit;
+}
+
+.cuenta button, .barra-cuenta button {
+    padding: 9px 18px;
+    border: 1px solid var(--white);
+    border-radius: 3px;
+    background: var(--green);
+    color: var(--white);
+    font: inherit;
+    cursor: pointer;
+}
+.cuenta button:hover, .barra-cuenta button:hover { background: var(--ink); }
+
+.cuenta #filas { width: 100%; }
+.cuenta .fila-alumno input, .cuenta .fila-alumno select { flex: 1 1 140px; min-width: 0; }
