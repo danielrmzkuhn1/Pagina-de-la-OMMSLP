@@ -47,7 +47,7 @@ async function cargarHorarios() {
     hoy.setHours(0, 0, 0, 0);    
     const vigentes = horarios.filter(h => new Date(h.fecha_hora) >= hoy);
 
-    lista.replaceChildren(...horarios.map(h => {
+    lista.replaceChildren(...vigentes.map(h => {
         const li = document.createElement("li");
         li.textContent = `${new Date(h.fecha_hora).toLocaleString("es-MX")}. Clave de acceso: ${h.clave}`;
         return li;
