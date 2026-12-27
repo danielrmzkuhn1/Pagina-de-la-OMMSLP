@@ -1,6 +1,6 @@
-import random
+import secrets
 
 def generarCodigo():
-    codigo = random.randint(0, 999999)
+    codigo = secrets.randbelow(1000000)
     return str(codigo)
 
