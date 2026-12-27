@@ -34,6 +34,7 @@ async def enviarCorreo(datos: dict = Body(...)):
 async def verificarCodigo(datos: dict = Body(...)):
     try:
         codigo = conexionDB.buscarMailVerificacion(datos["correo"])
+        print(hash.hash(datos["codigo"]))
         if(hash.hash(datos["codigo"]) == codigo):
             return "codigo correcto"
         else:
