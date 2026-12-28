@@ -8,23 +8,42 @@
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-    <h1>Hola aqui se inicia sesión</h1>
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <span>Olimpiada Mexicana de Matemáticas · San Luis Potosí</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="container brand-row">
+            <a class="brand" href="../Info/inicio.html" aria-label="OMM San Luis Potosí, inicio">
+                <img src="../imagenes/Logo.png" alt="Logo de la OMMSLP" height="100">
+                <span class="brand-name">OMM San Luis Potosí</span>
+            </a>
+        </div>
+        <nav class="main-nav" aria-label="Navegación">
+            <div class="container barra-cuenta">
+                <a href="../Info/inicio.html">← Regresar al inicio</a>
+                <a href="crearCuenta.html">Crear cuenta</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cuenta">
+        <h1>Iniciar sesión</h1>
+
+        <section>
+            <label for="correoInput">Correo</label>
+            <input type="email" id="correoInput" placeholder="Correo">
+
+            <label for="contraseña">Contraseña</label>
+            <input type="password" id="contraseña" placeholder="Contraseña">
+
+            <button type="button" onclick="iniciarSesion()">Iniciar sesión</button>
+            <p id="mensaje"></p>
+        </section>
+    </main>
 
     <script src="script.js"></script>
-
-    <div class = "login">
-        <div class="pregunta">
-            <label> Correo </label>
-            <input type="email" id="correoInput" placeholder="Correo">
-        </div>
-        <div class="pregunta">
-            <label> Contraseña </label>
-            <input type="password" id="contraseña" placeholder="Contraseña">
-            <button onclick="iniciarSesion()">Iniciar Sesion</button>
-        </div>
-
-        <p id="mensaje"></p>
-        <div id = "boton"></div>
-    </div>
 </body>
 </html>

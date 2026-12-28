@@ -5,27 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Olimpiada Mexicana de Matemáticas en San Luis Potosí.">
     <title>OMMSLP</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-    <h1>Hola aqui se puede crear una cuenta </h1>
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <span>Olimpiada Mexicana de Matemáticas · San Luis Potosí</span>
+        </div>
+    </div>
 
-    <script src="script.js"></script>
+    <header>
+        <div class="container brand-row">
+            <a class="brand" href="../Info/inicio.html" aria-label="OMM San Luis Potosí, inicio">
+                <img src="../imagenes/Logo.png" alt="Logo de la OMMSLP" height="100">
+                <span class="brand-name">OMM San Luis Potosí</span>
+            </a>
+        </div>
+        <nav class="main-nav" aria-label="Navegación">
+            <div class="container barra-cuenta">
+                <a href="../Info/inicio.html">← Regresar al inicio</a>
+                <a href="inicioSesion.html">Iniciar Sesion</a>
+            </div>
+        </nav>
+    </header>
 
-    <div class = "login">
-        <div class="pregunta">
-            <label> Ingrese el CCT de la escuela </label>
+    <main class="cuenta">
+        <h1>Crear cuenta</h1>
+
+        <section>
+            <label for="cct">Ingresa el CCT de la escuela</label>
             <input type="text" id="cct" placeholder="CCT">
-            <button onclick="encontrarEscuela()">Buscar mi escuela</button>
+            <button type="button" onclick="encontrarEscuela()">Buscar mi escuela</button>
 
-            <div id = "resultado" hidden>
+            <div id="resultado" hidden>
                 <p>¿Es esta tu escuela?</p>
                 <p>Nombre: <span id="nombre"></span></p>
                 <p>Municipio: <span id="municipio"></span></p>
                 <p>Nivel: <span id="nivel"></span></p>
-                <button onclick="siguiente()">Sí, siguiente</button>
+                <button type="button" onclick="siguiente()">Sí, siguiente</button>
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
