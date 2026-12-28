@@ -27,8 +27,11 @@ async function pedir(ruta, cuerpo) {
 
 function mostrar(id) {
     mensaje.textContent = "";
-    for (const panel of ["panelHorarios", "panelAlumnos"]) {
+    for (const panel of ["panelHorarios", "panelAlumnos", "panelPrueba"]) {
         document.getElementById(panel).hidden = panel !== id;
+    }
+    for (const boton of document.querySelectorAll(".barra-acciones button")) {
+        boton.classList.toggle("activa", boton.getAttribute("onclick").includes(id));
     }
 }
 

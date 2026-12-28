@@ -31,35 +31,44 @@
 
     <main class="cuenta">
         <h1 id="nombreEscuela">Cargando...</h1>
+        <section id="cajaFunciones">
+            <nav class="barra-acciones" aria-label="Funciones de la escuela">
+                <div class="container">
+                    <button type="button" onclick="mostrar('panelHorarios')">Agendar examen en línea</button>
+                    <button type="button" onclick="mostrar('panelAlumnos')">Registrar alumnos</button>
+                    <button type="button" onclick="mostrar('panelPrueba')">Tercera pestaña</button>
+                </div>
+            </nav>
 
-        <div class="acciones">
-            <button onclick="mostrar('panelHorarios')">Agendar examen en línea</button>
-            <button onclick="mostrar('panelAlumnos')">Registrar alumnos</button>
-        </div>
+            <p id="mensaje" role="status"></p>
 
-        <p id="mensaje" role="status"></p>
+            <div id="panelHorarios" hidden>
+                <h2>Agendar examen en línea</h2>
+                <label for="fechaHora">Fecha y hora</label>
+                <select id="gradoHorario"></select>
+                <label for="fechaHora">Fecha y hora</label>
+                <input type="datetime-local" id="fechaHora">
+                <button onclick="agendarHorario()">Agendar</button>
+                <h3>Horarios agendados</h3>
+                <ul id="listaHorarios"></ul>
+            </div>
 
-        <section id="panelHorarios" hidden>
-            <h2>Agendar examen en línea</h2>
-            <label for="fechaHora">Fecha y hora</label>
-            <select id="gradoHorario"></select>
-            <label for="fechaHora">Fecha y hora</label>
-            <input type="datetime-local" id="fechaHora">
-            <button onclick="agendarHorario()">Agendar</button>
-            <h3>Horarios agendados</h3>
-            <ul id="listaHorarios"></ul>
-        </section>
+            <div id="panelAlumnos" hidden>
+                <h2>Registrar alumnos</h2>
+                <p>Captura de los examenes</p>
+                <form id="formAlumnos">
+                    <label for="gradoAlumnos">Grado de estos alumnos</label>
+                    <select id="gradoAlumnos" required></select>
+                    <div id="filas"></div>
+                    <button type="button" onclick="agregarFila()">Agregar otro alumno</button>
+                    <button type="submit">Guardar alumnos</button>
+                </form>
+            </div>
 
-        <section id="panelAlumnos" hidden>
-            <h2>Registrar alumnos</h2>
-            <p>Captura de los examenes</p>
-            <form id="formAlumnos">
-                <label for="gradoAlumnos">Grado de estos alumnos</label>
-                <select id="gradoAlumnos" required></select>
-                <div id="filas"></div>
-                <button type="button" onclick="agregarFila()">Agregar otro alumno</button>
-                <button type="submit">Guardar alumnos</button>
-            </form>
+            <div id="panelPrueba" class="panel" hidden>
+                <h3>Hola</h3>
+            </div>
+
         </section>
     </main>
 
