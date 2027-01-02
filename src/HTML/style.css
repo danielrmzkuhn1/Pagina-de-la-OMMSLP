@@ -31,9 +31,7 @@ body {
     justify-content: space-between;
     gap: 20px;
 }
-.utility-links { 
-    display: flex; gap: 22px; 
-}
+
 .brand-row {
     min-height: 102px;
     display: flex;
@@ -46,18 +44,7 @@ body {
     align-items: center;
     gap: 14px;
 }
-.brand-mark {
-    width: 58px;
-    height: 58px;
-    display: grid;
-    place-items: center;
-    border: 2px solid var(--gold);
-    border-radius: 50%;
-    color: var(--navy);
-    font-family: Georgia, serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-}
+
 .brand-name {
     margin: 0;
     color: var(--navy);
@@ -66,13 +53,6 @@ body {
     font-weight: 700;
     letter-spacing: .02em;
     line-height: 1.15;
-}
-.brand-subtitle {
-    margin: 5px 0 0;
-    color: var(--muted);
-    font-size: .78rem;
-    letter-spacing: .06em;
-    text-transform: uppercase;
 }
 
 .main-nav { background: var(--green); color: var(--white); }
@@ -86,77 +66,8 @@ body {
     padding: 0;
 }
 
-.desktop-nav { display: none; }
-
-.nav-list {
-      min-height: 52px;
-      display: flex;
-      align-items: stretch;
-      gap: 4px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .nav-list > li { position: relative; display: flex; align-items: stretch; }
-    .nav-list > li > a,
-    .nav-list > li > details > summary {
-      display: flex;
-      align-items: center;
-      padding: 0 17px;
-      color: var(--white);
-      font-size: .91rem;
-      cursor: pointer;
-      list-style: none;
-      transition: background .2s ease;
-    }
-    .nav-list > li > details > summary::-webkit-details-marker { display: none; }
-    .nav-list > li > a:hover,
-    .nav-list > li > details > summary:hover,
-    .nav-list > li > details[open] > summary { background: rgba(255,255,255,.12); }
-    .nav-list summary {
-        display: flex;
-        align-items: center;
-        height: 52px;
-        padding: 0 16px;
-        box-sizing: border-box;
-    }
-
-.dropdown {
-    position: absolute;
-    z-index: 5;
-    top: 100%;
-    left: 0;
-    min-width: 210px;
-    padding: 7px 0;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 0 0 8px 8px;
-    box-shadow: var(--shadow);
-}
-
 .dropdown a {
     display: block;
-}
-
-.mobile-menu { display: block; padding: 9px 0; }
-.mobile-menu > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; }
-.mobile-menu > summary::-webkit-details-marker { display: none; }
-.mobile-nav-list { display: grid; gap: 2px; padding: 4px 0 10px; list-style: none; margin: 0; }
-.mobile-nav-list a { display: block; padding: 9px 0; color: var(--white); }
-.mobile-nav-list .dropdown-mobile { padding-left: 17px; border-left: 1px solid rgba(255,255,255,.3); }
-
-.sin-flechas::-webkit-inner-spin-button,
-.sin-flechas::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-.pregunta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    width: 100%;
 }
 
 .login {
@@ -170,15 +81,6 @@ body {
 
 }
 
-.envio {
-    width: min(1160px, calc(100% - 40px));
-    margin: 50px auto;
-    padding: 30px;
-
-    background-color: blue
-
-}
-
 #resultado:not([hidden]) {
     display: flex;
     flex-direction: column;
@@ -186,138 +88,4 @@ body {
     margin-top: 10px;
 }
 
-.acciones, .fila-alumno {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.fila-alumno { margin-bottom: 10px; }
-
-
-/* Cuenta de escuela */
 .brand { color: var(--ink); text-decoration: none; }
-
-.barra-cuenta {
-    min-height: 52px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-.barra-cuenta a { color: var(--white); text-decoration: none; }
-
-.cuenta {
-    width: min(1100px, calc(100% - 40px));
-    margin: 40px auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    text-align: center;
-}
-
-.cuenta section, .cuenta form {
-    box-sizing: border-box;
-    width: fit-content;
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-.cuenta section {
-    padding: 24px;
-    border-radius: 1px;
-    box-shadow: var(--shadow);
-}
-.cuenta [hidden] { display: none; }
-
-.cuenta .acciones, .cuenta .fila-alumno { justify-content: center; }
-.cuenta ul { list-style: none; padding: 0; margin: 0; }
-
-.cuenta input, .cuenta select {
-    padding: 4px 12px;
-    width: 320px;
-    max-width: 100%;
-    box-sizing: border-box;
-    border: 1px solid #c4c4c4;
-    border-radius: 3px;
-    font: inherit;
-}
-
-.cuenta button, .barra-cuenta button {
-    padding: 9px 18px;
-    border: 1px solid var(--white);
-    border-radius: 3px;
-    background: var(--green);
-    color: var(--white);
-    font: inherit;
-    cursor: pointer;
-}
-.cuenta button:hover, .barra-cuenta button:hover { background: var(--ink); }
-
-.cuenta #filas { width: 100%; }
-.cuenta .fila-alumno input, .cuenta .fila-alumno select { flex: 1 1 140px; min-width: 0; }
-
-.cuenta section:has(#mensaje) { width: min(400px, 100%); }
-.cuenta #mensaje { 
-    width: 100%; 
-    min-height: 3em; 
-    margin: 0; 
-    font-size: 0.85rem;
-}
-.cuenta #mensaje button { 
-    display: block; 
-    margin: 8px auto 0; 
-    font-size: 1rem;
-}
-
-.cuenta section:has(#confirmacion) { width: min(800px, 100%); }
-
-.cuenta #pasoCodigo:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-}
-
-.barra-acciones { width: 100%; background: #d3e0b5; border-radius: 8px 8px 0 0; }
-.barra-acciones .container { display: flex; justify-content: center; width: auto; padding-top: 8px; }
-.barra-acciones button {
-    position: relative;
-    padding: 10px 24px;
-    border: 0;
-    border-radius: 6px 6px 0 0;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    white-space: nowrap;
-    cursor: pointer;
-}
-.barra-acciones button:hover { background: #e9f0d9; color: var(--ink); }
-.barra-acciones button.activa { background: #fff; }
-
-/* rayita entre pestañas */
-.barra-acciones button + button::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 25%;
-    height: 50%;
-    border-left: 1px solid var(--green);
-}
-/* sin rayita a los lados de la seleccionada */
-.barra-acciones button.activa::before,
-.barra-acciones button.activa + button::before { display: none; }
-
-.cuenta .panel:not([hidden]) {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-
-.cuenta section#cajaFunciones { width: min(900px, 100%); }
